@@ -14,7 +14,7 @@ Businesses can lose potential customers when enquiries are handled manually, res
 
 This project automates the initial lead-handling process. It helps a business distinguish between urgent enquiries, potential customers, general interest and spam, while keeping a record of workflow activity.
 
-## 2. [Workflow Architecture](workflow.png.png)
+## 2. ![Workflow Architecture](workflow.png.png)
 
 The main workflow follows this process:
 
