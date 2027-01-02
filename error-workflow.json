@@ -1,0 +1,69 @@
+{
+  "name": "error alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f1b7420b-b2ec-4659-8439-9f6745fcc484",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "ziyandatshaz@gmail.com",
+        "subject": "=🚨 CRITICAL ALERT: Workflow Failure - {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=🚨 CRITICAL AI SYSTEM ALERT  An AI/LLM component has failed during workflow execution.  SYSTEM STATUS: FAILED  WORKFLOW: {{ $json.workflow.name }}  FAILED NODE: {{ $json.execution.lastNodeExecuted }}  ERROR DETAILS: {{ $json.error.message }}  EXECUTION ID: {{ $json.execution.id }}  EXECUTION URL: {{ $json.execution.url }}  REQUIRED ACTION: 1. Investigate the failed AI/LLM component. 2. Check API credentials and authentication. 3. Verify API availability and connectivity. 4. Check model configuration and request limits. 5. Restore the AI service and verify successful execution.  WARNING: AI-powered automation may be interrupted. Manual intervention may be required.  This is an automated system notification.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "dbd660b0-a910-4561-be9e-30272ec64216",
+      "name": "Send a message",
+      "webhookId": "811efd0b-9dbd-4e4a-8061-d63ccc918b6b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BaUWhE76Qgw6IrIP",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3aa63da3-b7a7-4824-abf9-b47882d84b2b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "55d9972214c6ed01d4c8c97f8da8c4f954142976ce65d064ace40ae0ea748347"
+  },
+  "nodeGroups": [],
+  "id": "8XcphmUWW5h0RX51",
+  "tags": []
+}
